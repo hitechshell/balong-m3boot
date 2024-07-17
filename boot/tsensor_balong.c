@@ -97,26 +97,39 @@ int tsensor_init(void)
 
 short trim_array[]={0,8,16,23,31,39,47,55,-8,-16,-23,-31,-39,-47,-55,-62};
 
-
+/*
 int tsensor_init(void)
 {
+	set_hi_temp_config_sample_num(0x2);		//Set the number of samples for one conversion
 
-    set_hi_temp_config_sample_num(0x2);    /*同一通道采样的次数*/
+	set_hi_temp_config_sample_mode(0x2);	//Set the number of averages for multiple conversions
 
-    set_hi_temp_config_sample_mode(0x2);    /*多次采样采用均值*/
+	set_hi_temp_config_test(0x0);			//Select local temperature sensor
 
-    set_hi_temp_config_test(0x0);           /*Tsensor通道选择local*/
+	//set_hi_temp_config_ct_sel(0x01);		//Conversion time is 6.144ms
 
-    //set_hi_temp_config_ct_sel(0x01);        /*转换时间为6.144ms*/
-    
-    set_hi_temp_config_ct_sel(0x0);        /*转换时间为0.768ms*/
-    
-    set_hi_temp_dis_time_temp_dis_time(0x6);/*切换Tsensor时间间隔*/
-    
-    set_hi_temp_en_temp_en(0x1);    /*使能*/
-    
-    
-    return 0;
+	set_hi_temp_config_ct_sel(0x0);			//Conversion time is 0.768ms
+
+	set_hi_temp_dis_time_temp_dis_time(0x6); //Set the display time for the temperature sensor
+
+	set_hi_temp_en_temp_en(0x1);		//Enable
+
+	return 0;
+}
+*/
+
+//the function is reverse engineered (since the source code for set_hi_temp_* is lost)
+int tsensor_init(void)
+{
+	unsigned int *puVar1;
+	puVar1 = (unsigned int *)0x9000B018;
+	*puVar1 = *puVar1 & 0xfffffc7f | 0x100;
+	*puVar1 = *puVar1 & 0xffffff9f | 0x40;
+	*puVar1 = *puVar1 & 0xffffffe3;
+	*puVar1 = *puVar1 & 0xfffffffc;
+	puVar1[-5] = puVar1[-5] & 0xffffff00 | 6;
+	puVar1[-6] = puVar1[-6] | 1;
+	return 0;
 }
 
 /* ***********************************
@@ -124,6 +137,7 @@ int tsensor_init(void)
 * (1)温度采集时间至少为1.5ms
 * (2)超过1300(即130℃)，请丢弃
 *************************************/
+/*
 int chip_tem_get(void)
 {
     int main_tem = 0;
@@ -139,6 +153,22 @@ int chip_tem_get(void)
     trim_tem = trim_array[trim_code & 0xF];
     
     return (main_tem + trim_tem);
+
+}
+*/
+
+int chip_tem_get(void)
+{
+    int main_tem = 0;
+    int trim_tem = 0;
+    
+    int main_code = 0;
+    int trim_code = 0;
+	    
+    main_code = (unsigned int *)0x9000B028;
+    trim_code = (unsigned int *)0x90000758;
+
+    return TEMCODE_TO_TEMPERATURE(main_code) + trim_array[trim_code & 0xF];
 
 }
 #endif
