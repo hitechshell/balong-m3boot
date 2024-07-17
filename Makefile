@@ -224,6 +224,7 @@ do_pre_build:
 ifneq ($(strip $(OBJ_AS_DIRS)),)
 	$(Q)mkdir -p $(OBJ_AS_DIRS)
 endif
+	$(Q)mkdir -p $(LOCAL_OBJ_PATH)/lib
 
 do_build : $(FULL_AS_OBJS) $(FULL_C_OBJS)
 	@echo do [$@]
