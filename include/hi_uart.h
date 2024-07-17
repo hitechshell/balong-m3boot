@@ -108,22 +108,30 @@ struct uart_info{
 
 extern struct uart_info g_uart_info;
 
-static inline void print_info(const char *buffer)
+#define AMBA_UART_DR(base)	(*(volatile unsigned int *)((base) + 0x00))
+#define AMBA_UART_LCRH(base)	(*(volatile unsigned int *)((base) + 0x2c))
+#define AMBA_UART_CR(base)	(*(volatile unsigned int *)((base) + 0x30))
+#define AMBA_UART_LSR(base)	(*(volatile unsigned int *)((base) + 0x14))
+
+
+static inline void my_putc(int c)
 {
-    int loop;
-    volatile unsigned int status = 0;
-    while (*buffer != '\0')
-    {
-        /* wait for the tx fifo is empty and the uart is idle */
-        loop = 0x10000;
-        while ((status != 0x10) && loop--)
-        {
-            status = *(volatile unsigned *)(HI_UART0_REGBASE_ADDR + UART_REGOFFSET_FR) & 0x18;
-        }
-		*(volatile unsigned *)(HI_UART0_REGBASE_ADDR + UART_REGOFFSET_RBR) = (unsigned int)(*buffer);
-        buffer++;
-    }
+	while (!(AMBA_UART_LSR(HI_UART0_REGBASE_ADDR) & 0x20));
+
+	AMBA_UART_DR(HI_UART0_REGBASE_ADDR) = c;
 }
+
+static inline void print_info(const char *ptr)
+{
+	char c;
+
+	while ((c = *ptr++) != '\0') {
+		if (c == '\n')
+			my_putc('\r');
+		my_putc(c);
+	}
+}
+
 #endif
 #define print_uart_m3boot(value)\
 	ldr r1, =HI_UART0_REGBASE_ADDR;\
@@ -152,5 +160,4 @@ static inline void print_info(const char *buffer)
 	ldr r3, =UART_REGOFF_IER;\
 	str r2, [r1, r3];\
 	bx lr
-#endif
 #endif /* BSP_UART_H */

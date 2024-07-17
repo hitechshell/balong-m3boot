@@ -16,6 +16,9 @@ extern "C"
 #define SRAM_V2P(addr) (addr - HI_SRAM_MEM_ADDR_VIRT + HI_SRAM_MEM_ADDR)
 #define SRAM_P2V(addr) (addr - HI_SRAM_MEM_ADDR + HI_SRAM_MEM_ADDR_VIRT)
 
+#define SRAM_BASE_ADDR 0x4fe00000
+#define SRAM_OFFSET_SMALL_SECTIONS      (0)
+
 #ifndef __ASSEMBLY__
 
 struct uart_infor

@@ -1,3 +1,4 @@
+include config/balong_product_config.mk
 
 #***********************************************************
 # include the define at the top
