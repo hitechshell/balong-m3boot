@@ -2,7 +2,7 @@
 #***********************************************************
 # include the define at the top
 #***********************************************************
-include $(BALONG_TOPDIR)/build/scripts/make_base.mk
+#include $(BALONG_TOPDIR)/build/scripts/make_base.mk
 
 #***********************************************************
 # root dir 
@@ -184,10 +184,8 @@ endif
 #CMSIS_INC_PATH      :=$(CMSIS_RTOS_RTX_DIR)/INC $(CMSIS_RTOS_RTX_DIR)/SRC $(CMSIS_ORG_DIR)/CMSIS/Include
 
 OBC_LOCAL_INC_DIR  := \
-	$(BALONG_TOPDIR)/modem/config/product/$(OBB_PRODUCT_NAME)/config \
-	$(BALONG_TOPDIR)/modem/platform/$(CFG_PLATFORM)/soc \
-	$(BALONG_TOPDIR)/modem/include/drv/common \
-	$(BALONG_TOPDIR)/modem/drv/common/include \
+	$(BSP_MCORE_DIR)/include \
+	$(BSP_MCORE_DIR)/config \
 	$(BSP_MCORE_DIR)/boot \
 	$(BSP_MCORE_DIR)/kernel/libc \
 	$(BSP_MCORE_DIR)/kernel/sys \
