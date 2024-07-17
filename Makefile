@@ -27,9 +27,9 @@ OBJCOPY             :=$(M3_CROSS_COMPILE)objcopy
 SIZE                :=$(M3_CROSS_COMPILE)size
 
 USER_AS_DEFINES     :=
-USER_AS_FLAGS       :=-mcpu=cortex-m3 -mthumb -D__ASSEMBLY__ -x assembler-with-cpp -MD -c -D__CMSIS_RTOS -D__M3_OS__ -D__M3BOOT__
+USER_AS_FLAGS       :=-mcpu=cortex-m3 -mthumb -D__ASSEMBLY__ -x assembler-with-cpp -MD -c -D__CMSIS_RTOS -D__M3_OS__ -D__M3BOOT__ -fno-stack-protector
 USER_AS_OPTIM_FLAGS :=
-USER_C_FLAGS        :=-mcpu=cortex-m3 -mthumb -MD -c -D__CMSIS_RTOS -D__M3BOOT__
+USER_C_FLAGS        :=-mcpu=cortex-m3 -mthumb -MD -c -D__CMSIS_RTOS -D__M3BOOT__ -fno-stack-protector
 USER_LD_FLAGS       :=-X -EL -N 
 LINKER_SCRIPT_SRC   :=$(BSP_DIR)/boot.ld.S
 LINKER_SCRIPT       :=$(BSP_DIR)/boot.ld
@@ -188,10 +188,6 @@ OBC_LOCAL_INC_DIR  := \
 	$(BSP_MCORE_DIR)/include \
 	$(BSP_MCORE_DIR)/config \
 	$(BSP_MCORE_DIR)/boot \
-	$(BSP_MCORE_DIR)/kernel/libc \
-	$(BSP_MCORE_DIR)/kernel/sys \
-	$(BSP_MCORE_DIR)/kernel/include \
-	$(BSP_MCORE_DIR)/kernel/drivers/serial \
 	$(BSP_MCORE_DIR)/kernel/drivers/om \
 #	$(CMSIS_INC_PATH)
 

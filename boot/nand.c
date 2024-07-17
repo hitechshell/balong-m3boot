@@ -90,8 +90,8 @@ unsigned int get_src_addr(void)
     
     page_sz = get_nand_page_size();
     page_nm = get_block_page_num();
-    print_info_with_u32("\r\npage_sz 0x", page_sz);
-    print_info_with_u32("\r\npage_nm 0x", page_nm);    
+//    print_info_with_u32("\r\npage_sz 0x", page_sz);
+//    print_info_with_u32("\r\npage_nm 0x", page_nm);    
     block_sz = page_sz * page_nm;
     
     /* 从block 0开始逐块读，直到找到fastboot对应的逻辑地址 */

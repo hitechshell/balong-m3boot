@@ -12,7 +12,7 @@
 #include <osl_irq.h>
 
 #elif defined(__CMSIS_RTOS)                     /* mcore */
-#include <ARMCM3.h>
+//#include <ARMCM3.h>
 
 #ifdef OS_K3V3_USE_LPM3_API
 #include <hisi_lpm3.h>
@@ -84,9 +84,9 @@ do {                           \
 #include <osl_types.h>
 #include <osl_bio.h>
 #include <osl_irq.h>
-#include <irq.h>
-#include <printk.h>
-#include <libc.h>
+//#include <irq.h>
+//#include <printk.h>
+//#include <libc.h>
 
 #define __ao_data
 #define __ao_func

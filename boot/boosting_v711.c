@@ -107,7 +107,7 @@ s32 boosting(void)
 	/* 5次温度采集均无效，温度无效设置为初始值 */
 	if (n == 0)
 	{
-		return ; /* fail to read temprature*/
+		return curr_temp; /* fail to read temprature*/
 	}
 
 	temperature = temperature / (10 * n);
@@ -116,7 +116,7 @@ s32 boosting(void)
 
 	if (hpm_hvt_opc > hpm_svt_opc)
 	{
-		return ; /* hpm value overflow */
+		return curr_temp; /* hpm value overflow */
 	}
 	
     /* 24 boosting according to Tsensor & hpm_opc*/
