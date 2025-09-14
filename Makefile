@@ -222,9 +222,10 @@ do_build: do_pre_build
 do_pre_build:
 	@echo -  do [$@]
 ifneq ($(strip $(OBJ_AS_DIRS)),)
-	$(Q)mkdir -p $(OBJ_AS_DIRS)
+	mkdir -p $(OBJ_AS_DIRS)
 endif
-	$(Q)mkdir -p $(LOCAL_OBJ_PATH)/lib
+	mkdir -p $(LOCAL_OBJ_PATH)/lib
+	mkdir -p output/lib
 
 do_build : $(FULL_AS_OBJS) $(FULL_C_OBJS)
 	@echo do [$@]
@@ -275,6 +276,5 @@ FORCE:
 .PHONY: clean
 clean:
 	@echo -  do [$@]
-	$(Q)-rm -f *.d *.ld
-	$(Q)-rm -rf $(LOCAL_OBJ_PATH)
-	$(Q)-rm -f $(OBJ_LIST_FILE) $(CODE_SIZE_FILE) $(basename $(LOCAL_LIBRARY)).* $(basename $(LOCAL_IMAGE_FILE)).*
+	rm -f *.d *.ld
+	rm -rf output
