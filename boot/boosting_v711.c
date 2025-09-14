@@ -35,6 +35,8 @@ const u16 hpm_hvt_50[17]  = {1210, 1200, 1180, 1170, 1160, 1150, 1140, 1130, 112
 const u16 hpm_svt_50[17]  = {930,  920,  910,  900,  900,  900,  890,  880, 880,
 	                         870,  870,  870,  860,  860,  850,  850,  850};
 
+extern void tsensor_init(void);
+
 s32 boosting(void)
 {
     u32 hpm_hvt_opc,hpm_uhvt_opc,hpm_svt_opc;

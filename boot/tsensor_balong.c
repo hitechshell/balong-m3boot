@@ -165,8 +165,8 @@ int chip_tem_get(void)
     int main_code = 0;
     int trim_code = 0;
 	    
-    main_code = (unsigned int *)0x9000B028;
-    trim_code = (unsigned int *)0x90000758;
+    main_code = 0x9000B028;
+    trim_code = 0x90000758;
 
     return TEMCODE_TO_TEMPERATURE(main_code) + trim_array[trim_code & 0xF];
 
