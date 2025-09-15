@@ -137,7 +137,7 @@ int tsensor_init(void)
 * (1)温度采集时间至少为1.5ms
 * (2)超过1300(即130℃)，请丢弃
 *************************************/
-/*
+
 int chip_tem_get(void)
 {
     int main_tem = 0;
@@ -145,33 +145,14 @@ int chip_tem_get(void)
     
     int main_code = 0;
     int trim_code = 0;
-	    
+
+    /* 0x9000B028 */
     main_code = get_hi_temp_temp();
+
+    /* 0x90000758 */
     trim_code = get_hi_sc_stat86_efuse_tsensor_trim() & ((0x1 << 8) - 1);
-
-    main_tem = TEMCODE_TO_TEMPERATURE(main_code);
-    trim_tem = trim_array[trim_code & 0xF];
-    
-    return (main_tem + trim_tem);
-
-}
-*/
-
-int chip_tem_get(void)
-{
-    int main_tem = 0;
-    int trim_tem = 0;
-    
-    int main_code = 0;
-    int trim_code = 0;
-	    
-    main_code = 0x9000B028;
-    trim_code = 0x90000758;
 
     return TEMCODE_TO_TEMPERATURE(main_code) + trim_array[trim_code & 0xF];
 
 }
 #endif
-
-
-
