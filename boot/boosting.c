@@ -94,7 +94,7 @@ s32 boosting(void)
 
 	for(i = 0; i<5 ; i++)
 	{
-		/* waiting 1.5 * 4ms;¹æ±ÜtsensorÐ¾Æ¬bug£¬ÑÓÊ±Ôö´óÖÁ4±¶ */
+		/* waiting 1.5 * 4ms;è§„é¿tsensorèŠ¯ç‰‡bugï¼Œå»¶æ—¶å¢žå¤§è‡³4å€ */
 		loop_count = 400000;
 		while(loop_count)
 		{
@@ -110,7 +110,7 @@ s32 boosting(void)
 
 	}
 
-	/* 5´ÎÎÂ¶È²É¼¯¾ùÎÞÐ§£¬ÎÂ¶ÈÎÞÐ§ÉèÖÃÎª³õÊ¼Öµ */
+	/* 5æ¬¡æ¸©åº¦é‡‡é›†å‡æ— æ•ˆï¼Œæ¸©åº¦æ— æ•ˆè®¾ç½®ä¸ºåˆå§‹å€¼ */
 	if (n == 0)
 	{
 		return ; /* fail to read temprature*/

@@ -11,7 +11,7 @@ void mddrc_sec_cfg(void)
 	u32 region_start = 1;
 	u32 region_end   = 12;
 	
-	/* region0 �����䣬��Ŀǰ��ddr ���䣬ʹ��11��region  ���� */
+	/* region0 不可配，按目前的ddr 分配，使用11个region  配置 */
 	REGION_CONFIG_COMM(1,  0xa0000000, DDR_RGN_SIZE_4MB , DDR_RGN_ATTR_SP_SEC  , 0x1FFF);	
 	REGION_CONFIG_COMM(2,  0xa0000000, DDR_RGN_SIZE_4MB , DDR_RGN_ATTR_SP_UNSEC, 0xE000);
 	REGION_CONFIG_COMM(3,  0xa0000000, DDR_RGN_SIZE_64MB, DDR_RGN_ATTR_SP_SEC  , 0x8000);	

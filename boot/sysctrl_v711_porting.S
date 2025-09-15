@@ -61,7 +61,7 @@ sysctrl_init:
 	ldr r1, =0x80000fff
 	str r1,[r0]	
 
-	/*ÉèÖÃNANDC Âö¿í*/
+	/*è®¾ç½®NANDC è„‰å®½*/
 	ldr r0, =0x900a4004
 	ldr r1, =0x888
 	str r1,[r0]

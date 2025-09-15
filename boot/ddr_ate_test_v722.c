@@ -142,7 +142,7 @@ s32 ddr_sample_window_test(void)
             ddr_sample_cfgs.val_original[i][j] = osl_reg_get_bit((void *)reg_addr, bit_start, bit_end);
             cur_rdqsbdl = ddr_sample_cfgs.val_original[i][j];
 
-            /* Ê¹ÓÃ¾­ÑéÖµ²âÊÔ×óÖµ */
+            /* ä½¿ç”¨ç»éªŒå€¼æµ‹è¯•å·¦å€¼ */
             if(cur_rdqsbdl > ddr_sample_cfgs.left_empirical[i][j]){
                 cur_rdqsbdl = cur_rdqsbdl - ddr_sample_cfgs.left_empirical[i][j];
             }
@@ -158,7 +158,7 @@ s32 ddr_sample_window_test(void)
                 goto err0;
             }
 
-            /* Ê¹ÓÃ¾­ÑéÖµ²âÊÔÓÒÖµ */
+            /* ä½¿ç”¨ç»éªŒå€¼æµ‹è¯•å³å€¼ */
             cur_rdqsbdl = ddr_sample_cfgs.val_original[i][j];
             osl_reg_set_bit((void *)reg_addr , bit_start, bit_end,cur_rdqsbdl);
 
@@ -174,7 +174,7 @@ s32 ddr_sample_window_test(void)
                 goto err0;
             }
 
-            /* »Ö¸´Ô­Öµ */
+            /* æ¢å¤åŸå€¼ */
             cur_rdqsbdl = ddr_sample_cfgs.val_original[i][j];
             osl_reg_set_bit((void *)reg_addr , bit_start, bit_end,cur_rdqsbdl);
 
@@ -206,7 +206,7 @@ err0:
     print_info_with_hex(" ",cur_rdqsbdl);
     print_info("\r\n");
     
-    /* »Ö¸´Ô­Öµ */
+    /* æ¢å¤åŸå€¼ */
     cur_rdqsbdl = ddr_sample_cfgs.val_original[i][j];
     osl_reg_set_bit((void *)reg_addr , bit_start, bit_end,cur_rdqsbdl);
 

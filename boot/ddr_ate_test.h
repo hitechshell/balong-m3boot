@@ -39,11 +39,11 @@ struct ddr_sample_cfg
     u32 bit_start;
     u32 bit_end;
     u32 val_max;
-    u32 val_original[NUM_OF_DXNRDQSDLY];    /*reg ³õÊ¼Öµ*/
-    u32 val_left[NUM_OF_DXNRDQSDLY];        /*traning Öµ*/
-    u32 val_right[NUM_OF_DXNRDQSDLY];       /*traning Öµ*/
-    u32 left_empirical[NUM_OF_DXNRDQSDLY];  /* ¾­ÑéÖµ£¬¹¦ÄÜÉ¸Æ¬Ê±ĞèÒª¸³·Ç0Öµ */
-    u32 right_empirical[NUM_OF_DXNRDQSDLY]; /* ¾­ÑéÖµ£¬¹¦ÄÜÉ¸Æ¬Ê±ĞèÒª¸³·Ç0Öµ */
+    u32 val_original[NUM_OF_DXNRDQSDLY];    /*reg åˆå§‹å€¼*/
+    u32 val_left[NUM_OF_DXNRDQSDLY];        /*traning å€¼*/
+    u32 val_right[NUM_OF_DXNRDQSDLY];       /*traning å€¼*/
+    u32 left_empirical[NUM_OF_DXNRDQSDLY];  /* ç»éªŒå€¼ï¼ŒåŠŸèƒ½ç­›ç‰‡æ—¶éœ€è¦èµ‹é0å€¼ */
+    u32 right_empirical[NUM_OF_DXNRDQSDLY]; /* ç»éªŒå€¼ï¼ŒåŠŸèƒ½ç­›ç‰‡æ—¶éœ€è¦èµ‹é0å€¼ */
 };
 
 extern void ddr_sample_window_test_12(enum ddr_sample_window_type type);

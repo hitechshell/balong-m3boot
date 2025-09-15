@@ -33,11 +33,11 @@ struct ddr_sample_cfg
     u32 bit_start[NUM_OF_DXNRDQSDLY];
     u32 bit_end[NUM_OF_DXNRDQSDLY];
     u32 val_max;
-    u32 val_original[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];    /*reg ³õÊ¼Öµ*/
-    u32 val_left[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];        /*traning Öµ, delta*/
-    u32 val_right[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];       /*traning Öµ, delta*/
-    u32 left_empirical[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];  /*¾­ÑéÖµ£¬¹¦ÄÜÉ¸Æ¬Ê±ĞèÒª¸³·Ç0Öµ,delta*/
-    u32 right_empirical[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY]; /*¾­ÑéÖµ£¬¹¦ÄÜÉ¸Æ¬Ê±ĞèÒª¸³·Ç0Öµ,delta*/
+    u32 val_original[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];    /*reg åˆå§‹å€¼*/
+    u32 val_left[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];        /*traning å€¼, delta*/
+    u32 val_right[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];       /*traning å€¼, delta*/
+    u32 left_empirical[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY];  /*ç»éªŒå€¼ï¼ŒåŠŸèƒ½ç­›ç‰‡æ—¶éœ€è¦èµ‹é0å€¼,delta*/
+    u32 right_empirical[NUM_OF_REGADDR][NUM_OF_DXNRDQSDLY]; /*ç»éªŒå€¼ï¼ŒåŠŸèƒ½ç­›ç‰‡æ—¶éœ€è¦èµ‹é0å€¼,delta*/
 };
 
 extern void ddr_sample_window_get_empirical(void);

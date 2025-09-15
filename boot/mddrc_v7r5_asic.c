@@ -109,37 +109,37 @@ int mddrc_freq_init(PLL_DIV_CTRL ddr_freq,unsigned int rank_sum)
 	else
 		osl_reg_set_bit((void *)(0x90000000 + 0x454), 0, 0, 0x0);/*set ddrphy_pll mission mode*/
 
-	/*2¡¢ÊÖ¶¯¹Ø±ÕphyµÄÊ±ÖÓÃÅ¿Ø(bypass_modeĞèÒª´Ë²½Öè£¬mission mode²»ĞèÒª)*/
+	/*2ã€æ‰‹åŠ¨å…³é—­phyçš„æ—¶é’Ÿé—¨æ§(bypass_modeéœ€è¦æ­¤æ­¥éª¤ï¼Œmission modeä¸éœ€è¦)*/
 	if(ddr_freq_type[ddr_freq] <= 400) {
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF054), 7, 7, 0x1);/*bypass Ä£Ê½ÏÂĞèÒªÊÖ¶¯´ò¿ªACµÄÊ±ÖÓÃÅ¿Ø*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF054), 7, 7, 0x1);/*bypass æ¨¡å¼ä¸‹éœ€è¦æ‰‹åŠ¨æ‰“å¼€ACçš„æ—¶é’Ÿé—¨æ§*/
 
 		for(n = 0; n < 4; n++) {
-			osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF248 + 0x80*n), 27, 27, 0x1);/*bypass Ä£Ê½ÏÂĞèÒªÊÖ¶¯´ò¿ªDXµÄÊ±ÖÓÃÅ¿Ø*/
+			osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF248 + 0x80*n), 27, 27, 0x1);/*bypass æ¨¡å¼ä¸‹éœ€è¦æ‰‹åŠ¨æ‰“å¼€DXçš„æ—¶é’Ÿé—¨æ§*/
 		}
 
-		/*bypass_mode£¬phy pll²»ÄÜËø¶¨£»mission_mode£¬phy pllËø¶¨ºó£¬×Ô¶¯¹Ø±ÕÊ±ÖÓÃÅ¿Ø*/
+		/*bypass_modeï¼Œphy pllä¸èƒ½é”å®šï¼›mission_modeï¼Œphy pllé”å®šåï¼Œè‡ªåŠ¨å…³é—­æ—¶é’Ÿé—¨æ§*/
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE00C), 31, 31, 0x1);
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE00C), 14, 14, 0x1);
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE00C), 9,  12, 0x1);
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE00C), 8,  8, 0x1);
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE00C), 0,  3, 0xF);
 
-		/*3¡¢PHYµÄÊ±ÖÓ´ò¿ªºó£¬ĞèÒª½«PHYµÄÊ±ÖÓÃÅ¿Ø½»ÓÉÓ²¼ş¿ØÖÆ£¨bypass modeĞèÒª´Ë²½Öè£¬mission mode²»ĞèÒª£©*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE00C), 31, 31, 0x0);/*Ô­ÒòÊÇphyupdateÔÚ¸üĞÂdelay_lineÊ±£¬Èô²»¹Ø±ÕphyµÄÊ±ÖÓ£¬»áÒıÈëglitch,µ¼ÖÂphyÄÚ²¿³ö´í*/
+		/*3ã€PHYçš„æ—¶é’Ÿæ‰“å¼€åï¼Œéœ€è¦å°†PHYçš„æ—¶é’Ÿé—¨æ§äº¤ç”±ç¡¬ä»¶æ§åˆ¶ï¼ˆbypass modeéœ€è¦æ­¤æ­¥éª¤ï¼Œmission modeä¸éœ€è¦ï¼‰*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE00C), 31, 31, 0x0);/*åŸå› æ˜¯phyupdateåœ¨æ›´æ–°delay_lineæ—¶ï¼Œè‹¥ä¸å…³é—­phyçš„æ—¶é’Ÿï¼Œä¼šå¼•å…¥glitch,å¯¼è‡´phyå†…éƒ¨å‡ºé”™*/
 	}
 
-	/*phy & PHY CounterµÄ¸´Î»ÒÑ¾­²»ÄÜÓ²¼ş¿É¿Ø£¬ĞèÒªÖ´ĞĞÈí¼ş¸´Î»£¬·ñÔòÄ³Ğ©¼Ä´æÆ÷×´Ì¬Î´Öª*/
+	/*phy & PHY Counterçš„å¤ä½å·²ç»ä¸èƒ½ç¡¬ä»¶å¯æ§ï¼Œéœ€è¦æ‰§è¡Œè½¯ä»¶å¤ä½ï¼Œå¦åˆ™æŸäº›å¯„å­˜å™¨çŠ¶æ€æœªçŸ¥*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 13, 13, 0x1);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 13, 13, 0x0);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 15, 15, 0x1);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 15, 15, 0x0);
 
-	/*4¡¢¹Ø±Õphy pll(bypass_modeĞèÒª´Ë²½Öè,mission mode²»ĞèÒª)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE018), 0, 2, 0x7);/*¹Ø±ÕphyµÄpll,Ê¡¹¦ºÄ*/
+	/*4ã€å…³é—­phy pll(bypass_modeéœ€è¦æ­¤æ­¥éª¤,mission modeä¸éœ€è¦)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE018), 0, 2, 0x7);/*å…³é—­phyçš„pll,çœåŠŸè€—*/
 
-	/*5-1¡¢Ö»ÓĞmission modeĞèÒª£¬PHY PLL²ÎÊıÅäÖÃ ¸Ã¼Ä´æÆ÷ÓÃÓÚµ÷Õûpll µÄsp¡¢it¡¢cpi µÄÅäÖÃÖµ£¬²»Í¬µÄÆµµãÅäÖÃÖµ²»Í¬£¬
-	ÊÖ²áÎ´ËµÃ÷v7r5Ğè²»ĞèÒª´ıºÍÌ¨ÑĞÈ·ÈÏ£¨ĞèÒªÃ÷È·v7r5ÓÃÊ²Ã´Öµ£¬Êµ¼ÊÉÏv7r5Ö»ÓĞÒ»¸ömissionÆµµã£¬
-	¹ÊÕâ¸ö¼Ä´æÆ÷µÄÅäÖÃ²»»áÒıÈëÇĞÆµÁ÷³Ì£©*/
+	/*5-1ã€åªæœ‰mission modeéœ€è¦ï¼ŒPHY PLLå‚æ•°é…ç½® è¯¥å¯„å­˜å™¨ç”¨äºè°ƒæ•´pll çš„spã€itã€cpi çš„é…ç½®å€¼ï¼Œä¸åŒçš„é¢‘ç‚¹é…ç½®å€¼ä¸åŒï¼Œ
+	æ‰‹å†Œæœªè¯´æ˜v7r5éœ€ä¸éœ€è¦å¾…å’Œå°ç ”ç¡®è®¤ï¼ˆéœ€è¦æ˜ç¡®v7r5ç”¨ä»€ä¹ˆå€¼ï¼Œå®é™…ä¸Šv7r5åªæœ‰ä¸€ä¸ªmissioné¢‘ç‚¹ï¼Œ
+	æ•…è¿™ä¸ªå¯„å­˜å™¨çš„é…ç½®ä¸ä¼šå¼•å…¥åˆ‡é¢‘æµç¨‹ï¼‰*/
 	if(ddr_freq_type[ddr_freq] > 400) {
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF01C), 26, 27, 0x0);
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF01C), 23, 24, 0x2);
@@ -154,11 +154,11 @@ int mddrc_freq_init(PLL_DIV_CTRL ddr_freq,unsigned int rank_sum)
 			osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF210 + 0x100*n), 0,  5,  0x2);
 			osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF220 + 0x100*n), 10, 10, 0x1);
 		}
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE018), 0,  2,  0x0);/*missionÄ£Ê½ÏÂÒªÊÖ¶¯½â³ıpll¡ª¡ªpwdn*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE018), 0,  2,  0x0);/*missionæ¨¡å¼ä¸‹è¦æ‰‹åŠ¨è§£é™¤pllâ€”â€”pwdn*/
 	}
-	/*5-2¡¢ODT(Ä¬ÈÏÖµÁã£¬²»Ê¹ÄÜ)ºÍÇı¶¯Á¦µç×èµÄÅäÖÃ  ÒÔ¼°VREF*/
+	/*5-2ã€ODT(é»˜è®¤å€¼é›¶ï¼Œä¸ä½¿èƒ½)å’Œé©±åŠ¨åŠ›ç”µé˜»çš„é…ç½®  ä»¥åŠVREF*/
 	for(n = 0; n < 2; n++) {
-		/*0:240¦¸ 1:120¦¸ 2:80¦¸ 3£º60¦¸ 4:60¦¸ 5:48¦¸ 6:40¦¸ 7:34¦¸*/
+		/*0:240Î© 1:120Î© 2:80Î© 3ï¼š60Î© 4:60Î© 5:48Î© 6:40Î© 7:34Î©*/
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF204 + 0x100*n), 14, 16, 0x7);
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF204 + 0x100*n), 11, 13, 0x7);
 	}
@@ -185,21 +185,21 @@ int mddrc_freq_init(PLL_DIV_CTRL ddr_freq,unsigned int rank_sum)
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF21C + 0x100*n), 0,  1,  0x3);
 	}
 
-	/*5-3¡¢data_swap/rs_passthroughÅäÖÃ*/
+	/*5-3ã€data_swap/rs_passthroughé…ç½®*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE070), 0, 31, g_ddrc_timing[ddr_freq].misc);   /*MISC(PACK)*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE084), 0, 31, g_ddrc_timing[ddr_freq].dmsel);  /*DMSEL(PACK)*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xEFF0), 0, 31, g_ddrc_timing[ddr_freq].ioctrl3);/*IOCTL3(PACK)*/
 
-	/*6¡¢ÅäÖÃphy²¿·Ö¼Ä´æÆ÷*/
+	/*6ã€é…ç½®phyéƒ¨åˆ†å¯„å­˜å™¨*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE078), 2, 2, 0x1);     /*PHYCTRL0*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE01C), 16, 31, 0x1000);/*PHY_PLLËø¶¨ĞèÒªµÄÊ±¼ä(>=20us)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE01C), 0, 7, 0xA0);    /*PHY_PLL¸´Î»ĞèÒªµÄÊ±¼ä(>=1us)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 0, 0, 0x0);     /*rdqscyc×î¸ß127¼¶£¬ÔÚff cornerÏÂ£¬Ã¿¼¶dely_line´ó¸Å11ps,rdqscycÓÃÍê²Å1.4ns×óÓÒ£¬Òò´Ë½¨ÒéÅäÖÃÎª0 £¨delymeas Ğ£×¼T/2£©*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1D4), 16, 20, 0xC);   /*Éè¶¨CAºÍCKÖ®¼äµÄT/4ÏàÎ»²î*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE010), 12, 31, 0x7000);/*Ïàµ±ÓÚÆ÷¼şÊÖ²áµÄ²ÎÊıtINIT3(200us,lpddr2/3ÏàÍ¬)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE014), 0, 19, 0x10);   /*Ïàµ±ÓÚÆ÷¼şÊÖ²áµÄ²ÎÊıtINIT1(100ns£¬lpddr2/3ÏàÍ¬)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 0, 7, 0x0);     /*¿ØÖÆÆ÷Ò»²àÒÑ¾­±£Ö¤ÁËckeºÍckÖ®¼äµÄÊ±Ğò¹ØÏµ£¬packÀïÉèÖÃÕâÁ©¸ö²ÎÊı·´¶ø»áµ¼ÖÂckeºÍckÖ®¼äµÄÊ±Ğò¹ØÏµÎ¥Àı*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE02C), 0, 2, 0x5);     /*ÅäÖÃDRAMÀàĞÍ£¨5£ºlpddr2/3£©*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE01C), 16, 31, 0x1000);/*PHY_PLLé”å®šéœ€è¦çš„æ—¶é—´(>=20us)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE01C), 0, 7, 0xA0);    /*PHY_PLLå¤ä½éœ€è¦çš„æ—¶é—´(>=1us)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 0, 0, 0x0);     /*rdqscycæœ€é«˜127çº§ï¼Œåœ¨ff cornerä¸‹ï¼Œæ¯çº§dely_lineå¤§æ¦‚11ps,rdqscycç”¨å®Œæ‰1.4nså·¦å³ï¼Œå› æ­¤å»ºè®®é…ç½®ä¸º0 ï¼ˆdelymeas æ ¡å‡†T/2ï¼‰*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1D4), 16, 20, 0xC);   /*è®¾å®šCAå’ŒCKä¹‹é—´çš„T/4ç›¸ä½å·®*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE010), 12, 31, 0x7000);/*ç›¸å½“äºå™¨ä»¶æ‰‹å†Œçš„å‚æ•°tINIT3(200us,lpddr2/3ç›¸åŒ)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE014), 0, 19, 0x10);   /*ç›¸å½“äºå™¨ä»¶æ‰‹å†Œçš„å‚æ•°tINIT1(100nsï¼Œlpddr2/3ç›¸åŒ)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 0, 7, 0x0);     /*æ§åˆ¶å™¨ä¸€ä¾§å·²ç»ä¿è¯äº†ckeå’Œckä¹‹é—´çš„æ—¶åºå…³ç³»ï¼Œpacké‡Œè®¾ç½®è¿™ä¿©ä¸ªå‚æ•°åè€Œä¼šå¯¼è‡´ckeå’Œckä¹‹é—´çš„æ—¶åºå…³ç³»è¿ä¾‹*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE02C), 0, 2, 0x5);     /*é…ç½®DRAMç±»å‹ï¼ˆ5ï¼šlpddr2/3ï¼‰*/
 
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE030), 0, 31, g_ddrc_timing[ddr_freq].dramtimer0);/*DRAMTIMER0(PACK)*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE034), 0, 31, g_ddrc_timing[ddr_freq].dramtimer1);/*DRAMTIMER1(PACK)*/
@@ -210,51 +210,51 @@ int mddrc_freq_init(PLL_DIV_CTRL ddr_freq,unsigned int rank_sum)
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE064), 0, 31, g_ddrc_timing[ddr_freq].modereg01); /*MODEREG01(PACK)*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE068), 0, 31, g_ddrc_timing[ddr_freq].modereg23); /*MODEREG23(PACK)*/
 
-	/*7¡¢ÉèÖÃdterrstop*/
+	/*7ã€è®¾ç½®dterrstop*/
 	if(ddr_freq_type[ddr_freq] <= 400) {
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 30, 30, 0x0);/*bypass modeÏÂÉè0£¬mission modeÉè1*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0DC), 29, 29, 0x0);/*bypass modeÏÂÉè0£¬mission modeÉè1*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 23, 23, 0x1);/*bypass modeÏÂÉè1£¬mission modeÉè0*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 30, 30, 0x0);/*bypass modeä¸‹è®¾0ï¼Œmission modeè®¾1*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0DC), 29, 29, 0x0);/*bypass modeä¸‹è®¾0ï¼Œmission modeè®¾1*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 23, 23, 0x1);/*bypass modeä¸‹è®¾1ï¼Œmission modeè®¾0*/
 	}
 	else {
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 30, 30, 0x1);/*bypass modeÏÂÉè0£¬mission modeÉè1*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0DC), 29, 29, 0x1);/*bypass modeÏÂÉè0£¬mission modeÉè1*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 23, 23, 0x0);/*bypass modeÏÂÉè1£¬mission modeÉè0*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 30, 30, 0x1);/*bypass modeä¸‹è®¾0ï¼Œmission modeè®¾1*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0DC), 29, 29, 0x1);/*bypass modeä¸‹è®¾0ï¼Œmission modeè®¾1*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 23, 23, 0x0);/*bypass modeä¸‹è®¾1ï¼Œmission modeè®¾0*/
 	}
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 24, 29, 0x30);/*¸ù¾İÕÅç÷¼ìÊÓÒâ¼ûÔö¼Ó(2015-05-08)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0DC), 21, 21, 0x1);/*vince»Ø¸´£¬V7R5ÅäÖÃ0£¬1¶¼¿ÉÒÔ*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 24, 31, 0x1A);/*Rule: (0x40/Cycle(ns)))£»V7R5°´400MHzÀ´Ëã£¬64/2.5 Ô¼= 26*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 16, 19, 0xF);/*¸ù¾İÕÅç÷¼ìÊÓÒâ¼ûÔö¼Ó(2015-05-08)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE118), 8,  11, 0x5);/*¸ù¾İÕÅç÷¼ìÊÓÒâ¼ûÔö¼Ó(2015-05-08)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 24, 29, 0x30);/*æ ¹æ®å¼ çªæ£€è§†æ„è§å¢åŠ (2015-05-08)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0DC), 21, 21, 0x1);/*vinceå›å¤ï¼ŒV7R5é…ç½®0ï¼Œ1éƒ½å¯ä»¥*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 24, 31, 0x1A);/*Rule: (0x40/Cycle(ns)))ï¼›V7R5æŒ‰400MHzæ¥ç®—ï¼Œ64/2.5 çº¦= 26*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE0E8), 16, 19, 0xF);/*æ ¹æ®å¼ çªæ£€è§†æ„è§å¢åŠ (2015-05-08)*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE118), 8,  11, 0x5);/*æ ¹æ®å¼ çªæ£€è§†æ„è§å¢åŠ (2015-05-08)*/
 
-	/*8¡¢ÉèÖÃphy¶¯Ì¬¸ú×Ù£¬ÉèÖÃdfi½Ó¿Úupdate½ûÖ¹*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 5, 5, 0x1);/*×¢Òâ£ºÄ¬ÈÏÖµÎª1£¬²»¶ÔÆä¹Ø±Õ£¬ÓÃretrain_en×Ü¿Ø*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 4, 4, 0x0);/*Ê¹ÄÜÃÅ¿Ø´°¿ÚÕ¹¿íºó£¬¾Í²»ÄÜÊ¹ÓÃÃÅ¿Ø´°¿ÚµÄ¶¯Ì¬¸ú×Ù*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 6, 6, 0x1);/*²»¶ÔÆä¹Ø±Õ£¬ÓÃretrain_en×Ü¿Ø*/
+	/*8ã€è®¾ç½®phyåŠ¨æ€è·Ÿè¸ªï¼Œè®¾ç½®dfiæ¥å£updateç¦æ­¢*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 5, 5, 0x1);/*æ³¨æ„ï¼šé»˜è®¤å€¼ä¸º1ï¼Œä¸å¯¹å…¶å…³é—­ï¼Œç”¨retrain_enæ€»æ§*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 4, 4, 0x0);/*ä½¿èƒ½é—¨æ§çª—å£å±•å®½åï¼Œå°±ä¸èƒ½ä½¿ç”¨é—¨æ§çª—å£çš„åŠ¨æ€è·Ÿè¸ª*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE020), 6, 6, 0x1);/*ä¸å¯¹å…¶å…³é—­ï¼Œç”¨retrain_enæ€»æ§*/
 
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 16, 31, 0x400);/*×¢Òâ£ºÄ¬ÈÏÖµÎª1£¬²»ºÏÀí£¨ĞèÒªÌ¨ÑĞ¸øÒ»¸ö²Î¿¼Öµ£©*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 14, 14, 0x0);/*rdqsgºÍGDS retrain¹¦ÄÜÒ»Ö±²»´ò¿ª*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 13, 13, 0x0);/*×¢Òâ£ºÄ¬ÈÏÖµÎª1£¬³õÊ¼»¯Ç°ÉèÖÃ³É0£¬³õÊ¼»¯½áÊøºóÒªÖØĞÂÉèÖÃ*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 0, 12, 0x400);/*×¢Òâ£ºÉè¶¨rspÊ±¼ä×ã¹»´ó£¬È·±£¿ØÖÆÆ÷ÄÜÏìÓ¦phyupdateÇëÇó£¨ÔİÊ±ÉèÖÃÎªÄ¬ÈÏÖµ£©*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 16, 31, 0x400);/*æ³¨æ„ï¼šé»˜è®¤å€¼ä¸º1ï¼Œä¸åˆç†ï¼ˆéœ€è¦å°ç ”ç»™ä¸€ä¸ªå‚è€ƒå€¼ï¼‰*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 14, 14, 0x0);/*rdqsgå’ŒGDS retrainåŠŸèƒ½ä¸€ç›´ä¸æ‰“å¼€*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 13, 13, 0x0);/*æ³¨æ„ï¼šé»˜è®¤å€¼ä¸º1ï¼Œåˆå§‹åŒ–å‰è®¾ç½®æˆ0ï¼Œåˆå§‹åŒ–ç»“æŸåè¦é‡æ–°è®¾ç½®*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 0, 12, 0x400);/*æ³¨æ„ï¼šè®¾å®šrspæ—¶é—´è¶³å¤Ÿå¤§ï¼Œç¡®ä¿æ§åˆ¶å™¨èƒ½å“åº”phyupdateè¯·æ±‚ï¼ˆæš‚æ—¶è®¾ç½®ä¸ºé»˜è®¤å€¼ï¼‰*/
 
-	/*9¡¢Ê¹ÄÜPHYµÄÃÅ¿ØÕ¹¿í¹¦ÄÜ*/
+	/*9ã€ä½¿èƒ½PHYçš„é—¨æ§å±•å®½åŠŸèƒ½*/
 	for(n = 0; n < 4; n++) {
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF238 + 0x80*n), 28, 29, 0x3);/*ÃÅ¿Ø´°¿ÚÕ¹¿íÁ©ÅÄ*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF238 + 0x80*n), 28, 29, 0x3);/*é—¨æ§çª—å£å±•å®½ä¿©æ‹*/
 	}
 
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 16, 21, 0x2);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 10, 15, 0x2);
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 4,  9,  0x10);/*SDR mode:6'b01000£¨1/2cycle£©£»HDR£º6'b10000£¨1cycle£©*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 4,  9,  0x10);/*SDR mode:6'b01000ï¼ˆ1/2cycleï¼‰ï¼›HDRï¼š6'b10000ï¼ˆ1cycleï¼‰*/
 
-	/*10¡¢Æô¶¯phy³õÊ¼»¯*/
-	/*Ö»×ödelay_meas(bypass_modeĞèÒª´Ë²½Öè£¬mission mode²»ĞèÒª)*/
+	/*10ã€å¯åŠ¨phyåˆå§‹åŒ–*/
+	/*åªåšdelay_meas(bypass_modeéœ€è¦æ­¤æ­¥éª¤ï¼Œmission modeä¸éœ€è¦)*/
 	if(ddr_freq_type[ddr_freq] <= 400) {
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 0, 31, 0x5);/*dlymeans_en*/
-		while(osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 0, 0) != 0x0){};/*È·ÈÏdelay_meas trainingÍê³É*/
+		while(osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 0, 0) != 0x0){};/*ç¡®è®¤delay_meas trainingå®Œæˆ*/
 		reg = osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE22C), 0, 8);/*rdqsbdl*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF054), 8, 16, min(reg,255));/*rdqsbdlÈô´óÓÚ255È¡255*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF054), 8, 16, min(reg,255));/*rdqsbdlè‹¥å¤§äº255å–255*/
 		for(n = 0; n < 4; n++) {
-			osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF250 + 0x80*n), 12, 20, min(reg,255));/*rdqsbdlÈô´óÓÚ255È¡255*/
+			osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xF250 + 0x80*n), 12, 20, min(reg,255));/*rdqsbdlè‹¥å¤§äº255å–255*/
 		}
 	}
 
@@ -270,34 +270,34 @@ int mddrc_freq_init(PLL_DIV_CTRL ddr_freq,unsigned int rank_sum)
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 0, 15, 0x1FFF);
 #endif
 
-	/*11¡¢ÅäÖÃDMCµÄ¹¤×÷Ä£Ê½¼°Æ÷¼ş²ÎÊı*/
+	/*11ã€é…ç½®DMCçš„å·¥ä½œæ¨¡å¼åŠå™¨ä»¶å‚æ•°*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 8, 8, 1); /*1(SDR)/0(HDR)*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 20, 21, rank_sum - 1); /*0£º1rank  1£º2rank*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 20, 21, rank_sum - 1); /*0ï¼š1rank  1ï¼š2rank*/
 #ifdef BSP_CONFIG_LPDDR2
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 0, 3, 2); /*¸ù¾İÆ÷¼şÀàĞÍ  2£ºLPDDR2    3£ºLPDDR3*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 0, 3, 2); /*æ ¹æ®å™¨ä»¶ç±»å‹  2ï¼šLPDDR2    3ï¼šLPDDR3*/
 		for(n = 0; n < 2; n++) {
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 8, 9, 1); /*¸ù¾İÆ÷¼şÀàĞÍ 0£º4bank   1£º8bank*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 4, 6, 3); /*ÓÉÊµ¼Ê¶Ô½ÓµÄÆ÷¼ş¾ö¶¨*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 0, 2, 1); /*ÓÉÊµ¼Ê¶Ô½ÓµÄÆ÷¼ş¾ö¶¨*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 8, 9, 1); /*æ ¹æ®å™¨ä»¶ç±»å‹ 0ï¼š4bank   1ï¼š8bank*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 4, 6, 3); /*ç”±å®é™…å¯¹æ¥çš„å™¨ä»¶å†³å®š*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 0, 2, 1); /*ç”±å®é™…å¯¹æ¥çš„å™¨ä»¶å†³å®š*/
 	}
 #elif defined(BSP_CONFIG_LPDDR3)
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 0, 3, 3); /*¸ù¾İÆ÷¼şÀàĞÍ  2£ºLPDDR2    3£ºLPDDR3*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 0, 3, 3); /*æ ¹æ®å™¨ä»¶ç±»å‹  2ï¼šLPDDR2    3ï¼šLPDDR3*/
 
 	for(n = 0; n < 2; n++) {
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 8, 9, 1); /*¸ù¾İÆ÷¼şÀàĞÍ 0£º4bank   1£º8bank*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 4, 6, 4); /*ÓÉÊµ¼Ê¶Ô½ÓµÄÆ÷¼ş¾ö¶¨*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 0, 2, 2); /*ÓÉÊµ¼Ê¶Ô½ÓµÄÆ÷¼ş¾ö¶¨*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 8, 9, 1); /*æ ¹æ®å™¨ä»¶ç±»å‹ 0ï¼š4bank   1ï¼š8bank*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 4, 6, 4); /*ç”±å®é™…å¯¹æ¥çš„å™¨ä»¶å†³å®š*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*n), 0, 2, 2); /*ç”±å®é™…å¯¹æ¥çš„å™¨ä»¶å†³å®š*/
 	}
 #endif
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 4, 5, 2); /*DDRÊı¾İÎ»¿íÎª32bits*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 4, 5, 2); /*DDRæ•°æ®ä½å®½ä¸º32bits*/
 
 #ifdef BSP_CONFIG_LPDDR2
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8200), 16, 20, 0x8); /*ÅäÖÃÎªwl+4£¬¿É½µµÍDMCµÄ¹¦ºÄ:LPDDR2Åä8£¬LPDDR3ÅäA*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8200), 16, 20, 0x8); /*é…ç½®ä¸ºwl+4ï¼Œå¯é™ä½DMCçš„åŠŸè€—:LPDDR2é…8ï¼ŒLPDDR3é…A*/
 #elif defined(BSP_CONFIG_LPDDR3)
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8200), 16, 20, 0xA); /*ÅäÖÃÎªwl+4£¬¿É½µµÍDMCµÄ¹¦ºÄ:LPDDR2Åä8£¬LPDDR3ÅäA*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8200), 16, 20, 0xA); /*é…ç½®ä¸ºwl+4ï¼Œå¯é™ä½DMCçš„åŠŸè€—:LPDDR2é…8ï¼ŒLPDDR3é…A*/
 #endif
 
-	/*12¡¢ÅäÖÃDMCµÄÊ±Ğò²ÎÊı*/
+	/*12ã€é…ç½®DMCçš„æ—¶åºå‚æ•°*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8100), 0, 31, g_ddrc_timing[ddr_freq].timing0);/*DDRC_CFG_TIMING0*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8104), 0, 31, g_ddrc_timing[ddr_freq].timing1);/*DDRC_CFG_TIMING1*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8108), 0, 31, g_ddrc_timing[ddr_freq].timing2);/*DDRC_CFG_TIMING2*/
@@ -309,33 +309,33 @@ int mddrc_freq_init(PLL_DIV_CTRL ddr_freq,unsigned int rank_sum)
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x811C), 0, 31, g_ddrc_timing[ddr_freq].timing7);/*DDRC_CFG_TIMING7*/
 #endif
 
-	/*13¡¢È·ÈÏ³õÊ¼»¯ÒÑ¾­½áÊø*/
+	/*13ã€ç¡®è®¤åˆå§‹åŒ–å·²ç»ç»“æŸ*/
 	while(osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 0, 0) != 0x0){};
 
-	/*14¡¢È·ÈÏPHY³õÊ¼»¯¹ı³ÌÖĞÃ»ÓĞ·¢Éú´íÎó*/
+	/*14ã€ç¡®è®¤PHYåˆå§‹åŒ–è¿‡ç¨‹ä¸­æ²¡æœ‰å‘ç”Ÿé”™è¯¯*/
 	if(osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE008), 0, 31) != 0x0)
 		return -1;
 
-	if(rank_sum == 2) { /*rankÊıÎª2Ê±Ö´ĞĞÒÔÏÂÅäÖÃ£¬rankÊıÎª1Ê±²»ĞèÒªÅäÖÃ*/
-		/*15¡¢Éè¶¨³õÊ¼»¯ËùÔÚµÄrank*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 0, 3, 0x1); /*Ñ¡¶¨rank1*/
+	if(rank_sum == 2) { /*rankæ•°ä¸º2æ—¶æ‰§è¡Œä»¥ä¸‹é…ç½®ï¼Œrankæ•°ä¸º1æ—¶ä¸éœ€è¦é…ç½®*/
+		/*15ã€è®¾å®šåˆå§‹åŒ–æ‰€åœ¨çš„rank*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 0, 3, 0x1); /*é€‰å®šrank1*/
 
-		/*16¡¢Æô¶¯rank1µÄgt_train*/
+		/*16ã€å¯åŠ¨rank1çš„gt_train*/
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 5, 6, 0x1);
 		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 0, 0, 0x1);
 
-		/*17¡¢È·ÈÏrank1µÄgt_trainÍê³É*/
+		/*17ã€ç¡®è®¤rank1çš„gt_trainå®Œæˆ*/
 		while(osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE004), 0, 0) != 0x0){};
 
-		/*18¡¢È·ÈÏrank1µÄgt_trainingÃ»ÓĞ·¢Éú´íÎó*/
+		/*18ã€ç¡®è®¤rank1çš„gt_trainingæ²¡æœ‰å‘ç”Ÿé”™è¯¯*/
 		while(osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE008), 0, 31) != 0x0){};
 
-		/*19¡¢Éè¶¨retrain¿ªÊ¼µÄrankÎªrank0*/
-		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 0, 3, 0x0);/*Ñ¡¶¨rank0*/
+		/*19ã€è®¾å®šretrainå¼€å§‹çš„rankä¸ºrank0*/
+		osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE048), 0, 3, 0x0);/*é€‰å®šrank0*/
 	}
 
-	/*20¡¢±£´æµ±Ç°ÆµµãµÄtraining²ÎÊı¼Ä´æÆ÷*/
-	if(ddr_freq_type[ddr_freq] <= 400) { /*bypass_modeÆµµã±£´æ*/
+	/*20ã€ä¿å­˜å½“å‰é¢‘ç‚¹çš„trainingå‚æ•°å¯„å­˜å™¨*/
+	if(ddr_freq_type[ddr_freq] <= 400) { /*bypass_modeé¢‘ç‚¹ä¿å­˜*/
 		tcm_dfs->TRAINING[ddr_freq].ddr_freq = ddr_freq_type[ddr_freq];
 		for(n = 0; n < 4; n++) {
 			tcm_dfs->TRAINING[ddr_freq].ddr_reg_DXNRDQSDLY[n] = osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE22C + 0x80*n), 0, 31);
@@ -348,7 +348,7 @@ int mddrc_freq_init(PLL_DIV_CTRL ddr_freq,unsigned int rank_sum)
 			}
 		}
 	}
-	else { /*mission modeÆµµã±£´æ*/
+	else { /*mission modeé¢‘ç‚¹ä¿å­˜*/
 		tcm_dfs->TRAINING[ddr_freq].ddr_freq = ddr_freq_type[ddr_freq];
 		tcm_dfs->TRAINING[ddr_freq].ddr_reg_ACADDRBDL0 = osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE140), 0, 31);
 		tcm_dfs->TRAINING[ddr_freq].ddr_reg_ACADDRBDL1 = osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE144), 0, 31);
@@ -383,21 +383,21 @@ void a9pll_div_ctrl(PLL_DIV_CTRL ddr_freq)
 {
 	unsigned reg;
 
-	osl_reg_set_bit((void *)(0x90000000 + 0x30), 0, 3, 0x8); /*´ò¿ªPERIPLLÊäÈë²Î¿¼Ê±ÖÓ*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x144), 0, 3, 0x8); /*A9ÊäÈë²Î¿¼Ê±ÖÓÔ´Ñ¡ÔñPERI PLL*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x30), 0, 3, 0x8); /*æ‰“å¼€PERIPLLè¾“å…¥å‚è€ƒæ—¶é’Ÿ*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x144), 0, 3, 0x8); /*A9è¾“å…¥å‚è€ƒæ—¶é’Ÿæºé€‰æ‹©PERI PLL*/
 	reg = osl_reg_get_bit((void *)(0x90000000 + 0x208), 8, 8);
-	osl_reg_set_bit((void *)(0x90000000 + 0x208), 8, 8, 0x1); /*0£ºÓÉÂß¼­×Ô¶¯¿ØÖÆARM PLLµÄPD×´Ì¬£»1£ºÓÉÈí¼ş¿ØÖÆARM PLL¹¤×÷×´Ì¬£¬ÅäºÏpdÊ¹ÓÃ */
-	osl_reg_set_bit((void *)(0x90000000 + 0x208), 0, 0, 0x1); /*ÅäÖÃA9 PLL powdown*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x200), 0, 31, a9pll_ctrl1[ddr_freq]); /*ÅäÖÃÄ¿±êÆµµã*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x204), 0, 31, a9pll_ctrl2[ddr_freq]); /*ÅäÖÃÄ¿±êÆµµã*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x208), 0, 0, 0x0); /*½â³ıA9 PLL powdown*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x208), 3, 3, 0x1); /*4ÖÖÏàÎ»Ê±ÖÓÊä³ö½ûÖ¹*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x208), 5, 5, 0x1); /*vcoÊä³ö½ûÖ¹*/
-	while(osl_reg_get_bit((void *)(0x90000000 + 0x208), 31, 31) != 0x1){}; /*µÈ´ıA9 PLL lock*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x104), 0, 31, busdiv_crgcfg[ddr_freq]); /*ÅäÖÃÄ¿±êÆµµã*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x144), 0, 3, 0x1); /*A9ÊäÈë²Î¿¼Ê±ÖÓÔ´Ñ¡ÔñA9 PLL*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x208), 8, 8, reg); /*»Ö¸´ÇĞÆµÇ°¶Á³öµÄpll_ctrlÖµ*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x34), 0, 3, 0x8); /*¹Ø±ÕPERIPLLÊäÈë²Î¿¼Ê±ÖÓ*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x208), 8, 8, 0x1); /*0ï¼šç”±é€»è¾‘è‡ªåŠ¨æ§åˆ¶ARM PLLçš„PDçŠ¶æ€ï¼›1ï¼šç”±è½¯ä»¶æ§åˆ¶ARM PLLå·¥ä½œçŠ¶æ€ï¼Œé…åˆpdä½¿ç”¨ */
+	osl_reg_set_bit((void *)(0x90000000 + 0x208), 0, 0, 0x1); /*é…ç½®A9 PLL powdown*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x200), 0, 31, a9pll_ctrl1[ddr_freq]); /*é…ç½®ç›®æ ‡é¢‘ç‚¹*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x204), 0, 31, a9pll_ctrl2[ddr_freq]); /*é…ç½®ç›®æ ‡é¢‘ç‚¹*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x208), 0, 0, 0x0); /*è§£é™¤A9 PLL powdown*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x208), 3, 3, 0x1); /*4ç§ç›¸ä½æ—¶é’Ÿè¾“å‡ºç¦æ­¢*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x208), 5, 5, 0x1); /*vcoè¾“å‡ºç¦æ­¢*/
+	while(osl_reg_get_bit((void *)(0x90000000 + 0x208), 31, 31) != 0x1){}; /*ç­‰å¾…A9 PLL lock*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x104), 0, 31, busdiv_crgcfg[ddr_freq]); /*é…ç½®ç›®æ ‡é¢‘ç‚¹*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x144), 0, 3, 0x1); /*A9è¾“å…¥å‚è€ƒæ—¶é’Ÿæºé€‰æ‹©A9 PLL*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x208), 8, 8, reg); /*æ¢å¤åˆ‡é¢‘å‰è¯»å‡ºçš„pll_ctrlå€¼*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x34), 0, 3, 0x8); /*å…³é—­PERIPLLè¾“å…¥å‚è€ƒæ—¶é’Ÿ*/
 }
 
 void *cpy_to_tcm(void *_dst, const void *_src, unsigned int len)
@@ -416,31 +416,31 @@ void mddrc_init(void)
 	for(i = 0; i < DDR_FREQ_MAX; i++) {
 		cpy_to_tcm((void *)(&tcm_dfs->TIMING[i]),(const void *)(&g_ddrc_timing[i]),sizeof(struct ddrc_timing));
 	}
-	/*1¡¢MDDRC+PACK+PHY ×ÓÏµÍ³µÄÍâÎ§ÅäÖÃ£¬Ö¼ÔÚÎªDDR×ÓÏµÍ³Ìá¹©ÎÈ¶¨µÄ¡¢ÕıÈ·µÄÊ±ÖÓÒÔ¼°ºÏÊÊµÄÏµÍ³¿ØÖÆĞÅºÅ£ºÈçbypass mode µÄÅäÖÃ¡¢¸´Î»¿ØÖÆ*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x10), 0, 31, 0x7c0);  /*´ò¿ªmddrc/ddrphyÏà¹Øclk*/
+	/*1ã€MDDRC+PACK+PHY å­ç³»ç»Ÿçš„å¤–å›´é…ç½®ï¼Œæ—¨åœ¨ä¸ºDDRå­ç³»ç»Ÿæä¾›ç¨³å®šçš„ã€æ­£ç¡®çš„æ—¶é’Ÿä»¥åŠåˆé€‚çš„ç³»ç»Ÿæ§åˆ¶ä¿¡å·ï¼šå¦‚bypass mode çš„é…ç½®ã€å¤ä½æ§åˆ¶*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x10), 0, 31, 0x7c0);  /*æ‰“å¼€mddrc/ddrphyç›¸å…³clk*/
 
-	/*2-22¡¢¼ûmddrc_freq_initº¯Êı*/
+	/*2-22ã€è§mddrc_freq_initå‡½æ•°*/
 #ifdef BSP_CONFIG_HIMDDRCV510_533
 	a9pll_div_ctrl(DDR_FREQ_533);
-	osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*ÊÖ¶¯¸´Î»mddrc/ddrphy*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*ÊÖ¶¯½â¸´Î»mddrc/ddrphy*/
-	ret = mddrc_freq_init(DDR_FREQ_533, 1); /*³õÊ¼»¯533M,ÅäÖÃ1¸örank*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*æ‰‹åŠ¨å¤ä½mddrc/ddrphy*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*æ‰‹åŠ¨è§£å¤ä½mddrc/ddrphy*/
+	ret = mddrc_freq_init(DDR_FREQ_533, 1); /*åˆå§‹åŒ–533M,é…ç½®1ä¸ªrank*/
 #elif defined(BSP_CONFIG_HIMDDRCV510_333)
 	a9pll_div_ctrl(DDR_FREQ_333);
-	osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*ÊÖ¶¯¸´Î»mddrc/ddrphy*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*ÊÖ¶¯½â¸´Î»mddrc/ddrphy*/
-	ret = mddrc_freq_init(DDR_FREQ_333, 1); /*³õÊ¼»¯333M,ÅäÖÃ1¸örank*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*æ‰‹åŠ¨å¤ä½mddrc/ddrphy*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*æ‰‹åŠ¨è§£å¤ä½mddrc/ddrphy*/
+	ret = mddrc_freq_init(DDR_FREQ_333, 1); /*åˆå§‹åŒ–333M,é…ç½®1ä¸ªrank*/
 #elif defined(BSP_CONFIG_HIMDDRCV510_133)
 	a9pll_div_ctrl(DDR_FREQ_133);
-	osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*ÊÖ¶¯¸´Î»mddrc/ddrphy*/
-	osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*ÊÖ¶¯½â¸´Î»mddrc/ddrphy*/
-	ret = mddrc_freq_init(DDR_FREQ_133, 1); /*³õÊ¼»¯133M,ÅäÖÃ1¸örank*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*æ‰‹åŠ¨å¤ä½mddrc/ddrphy*/
+	osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*æ‰‹åŠ¨è§£å¤ä½mddrc/ddrphy*/
+	ret = mddrc_freq_init(DDR_FREQ_133, 1); /*åˆå§‹åŒ–133M,é…ç½®1ä¸ªrank*/
 #elif defined(BSP_CONFIG_HIMDDRCV510_ALL)
 	for(i = 0; i < DDR_FREQ_MAX; i++) {
 		a9pll_div_ctrl(i);
-		osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*ÊÖ¶¯¸´Î»mddrc/ddrphy*/
-		osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*ÊÖ¶¯½â¸´Î»mddrc/ddrphy*/
-		ret += mddrc_freq_init(i, 1); /*ÅäÖÃ1¸örank*/
+		osl_reg_set_bit((void *)(0x90000000 + 0x60), 0, 31, 0x60000);/*æ‰‹åŠ¨å¤ä½mddrc/ddrphy*/
+		osl_reg_set_bit((void *)(0x90000000 + 0x64), 0, 31, 0x60000);/*æ‰‹åŠ¨è§£å¤ä½mddrc/ddrphy*/
+		ret += mddrc_freq_init(i, 1); /*é…ç½®1ä¸ªrank*/
 	}
 #endif
 
@@ -458,62 +458,62 @@ void mddrc_init(void)
 #endif
     }
 
-	/*23¡¢ÅäÖÃAXI_IFµÄµØÖ·Ó³ÉäÄ£Ê½£¨V7R5´úÂëÅäÖÃÁËÁ©¸öregion,¸ù¾İÊµ¼ÊµÄµØÖ·Ó³ÉäĞèÇóÅäÖÃ¸Ã¼Ä´æÆ÷£©*/
-#if 0 /*exclusive/·ÀËÀËø¹¦ÄÜÔİÊ±²»Åä*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x20),  0, 1, 0x1);/*ÊÇ·ñÒªÊ¹ÄÜexclusive¹¦ÄÜ£¨Ä¬ÈÏÊ¹ÄÜ£©£¬ÊÇ·ñÒª´ò¿ª¶ÁwrapÃüÁî²ğ·Ö£¨Ä¬ÈÏ½ûÖ¹0£©*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x20),  8, 19, 0x1);/*Ê¹ÄÜ·ÀËÀËøÄ£Ê½£¨Ä¬ÈÏ½ûÖ¹£©*/
+	/*23ã€é…ç½®AXI_IFçš„åœ°å€æ˜ å°„æ¨¡å¼ï¼ˆV7R5ä»£ç é…ç½®äº†ä¿©ä¸ªregion,æ ¹æ®å®é™…çš„åœ°å€æ˜ å°„éœ€æ±‚é…ç½®è¯¥å¯„å­˜å™¨ï¼‰*/
+#if 0 /*exclusive/é˜²æ­»é”åŠŸèƒ½æš‚æ—¶ä¸é…*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x20),  0, 1, 0x1);/*æ˜¯å¦è¦ä½¿èƒ½exclusiveåŠŸèƒ½ï¼ˆé»˜è®¤ä½¿èƒ½ï¼‰ï¼Œæ˜¯å¦è¦æ‰“å¼€è¯»wrapå‘½ä»¤æ‹†åˆ†ï¼ˆé»˜è®¤ç¦æ­¢0ï¼‰*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x20),  8, 19, 0x1);/*ä½¿èƒ½é˜²æ­»é”æ¨¡å¼ï¼ˆé»˜è®¤ç¦æ­¢ï¼‰*/
 #endif
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x100), 0, 12, 0x1640);/*½áºÏÆ÷¼şÈİÁ¿¼°ÏµÍ³Ó¦ÓÃ³¡¾°ÅäÖÃ,ÕâÀïÉèÖÃ³ÉÒ»¸öregion,1GÈİÁ¿¡£»ØÆ¬ÉèÖÃ³É£º0x1640*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x100), 0, 12, 0x1640);/*ç»“åˆå™¨ä»¶å®¹é‡åŠç³»ç»Ÿåº”ç”¨åœºæ™¯é…ç½®,è¿™é‡Œè®¾ç½®æˆä¸€ä¸ªregion,1Gå®¹é‡ã€‚å›ç‰‡è®¾ç½®æˆï¼š0x1640*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x104), 28, 30, 0x4);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x104), 24, 25, 0x1);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x104), 16, 18, 0x4);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x104), 8,  15, 0x0);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x104), 0,  5, 0x4);
 
-	/*24¡¢ÅäÖÃAXI_IF/SEC/QOSBUF/DMCµÄ¸÷ÖÖ¿ÉÑ¡¹¦ÄÜ£¨ÔİÊ±ºöÂÔ£¬¸ù¾İÊµ¼ÊĞèÇóÅäÖÃ£©*/
+	/*24ã€é…ç½®AXI_IF/SEC/QOSBUF/DMCçš„å„ç§å¯é€‰åŠŸèƒ½ï¼ˆæš‚æ—¶å¿½ç•¥ï¼Œæ ¹æ®å®é™…éœ€æ±‚é…ç½®ï¼‰*/
 
-	/*25¡¢ÓÃºê¶¨Òå¸ô¿ª£¬»ù±¾Á÷³Ìµ÷ÊÔÎÈ¶¨ºóÔÙ¿ªÆô*/
+	/*25ã€ç”¨å®å®šä¹‰éš”å¼€ï¼ŒåŸºæœ¬æµç¨‹è°ƒè¯•ç¨³å®šåå†å¼€å¯*/
 #if 1
-	/*25-1¡¢Ê¹ÄÜpd,asref,lp¹¦ÄÜ*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 20,  31, 0x1);/*dmcÁ¬Ğø¿ÕÏĞasref_prd*1024¸öÖÜÆÚºó»á½øÈë×ÔË¢ĞÂ(²»ÒªÓ°ÏìĞÔÄÜ£¬²Î¿¼K3)£¨K3Ã»ÓĞÊµ²âÏÂÅäÖÃÎª1us£©*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 16,  19, 0x1);/*ddr_ckeÔÚphyÄÚ²¿Â·¾¶±ÈÊ±ÖÓÃÅ¿Ø³¤Ò»¸öcycle*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 4,  15, 0x20);/*dmcÁ¬Ğø¿ÕÏĞpd_prd¸öÖÜÆÚºó½øÈëpower_down×´Ì¬(²Î¿¼V9R1ÅäÖÃÎª8£¿ÊÇ·ñ»áÌ«Æµ·±¶øÓ°ÏìĞÔÄÜ£¿²Î¿¼K3)£¨K3Ã»ÓĞÊµ²âÏÂÅäÖÃÎª23cycle£©*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 2,  2, 0x0);  /*½øÈëpdºó¹Ø±ÕDDRÊ±ÖÓ(pd_enºÍlp_enÊÇ·ñ¶¼»á¶ÔCKÊ±ÖÓÃÅ¿Ø£¿ÊÇ)£¨ÒòÎªV9R1ÓĞbug,ËùÒÔV8R1ÖĞÒ²ÅäÖÃÎª0£©*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 0,  0, 0x1);  /*Ê¹ÄÜpd¹¦ÄÜ*/
-	/*25-2¡¢Ê¹ÄÜ×Ô¶¯Ë¢ĞÂÓÅ»¯¹¦ÄÜ*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x802C), 2,  2, 0x1);  /*1£º×Ô¶¯Ë¢ĞÂÓÅ»¯  0£º×Ô¶¯Ë¢ĞÂ·ÇÓÅ»¯Ä£Ê½*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x802C), 5,  6, 0x2);  /*ÅäÖÃ×Ô¶¯Ë¢ĞÂÓÅ»¯µÄË®ÏßÎª4*/
+	/*25-1ã€ä½¿èƒ½pd,asref,lpåŠŸèƒ½*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 20,  31, 0x1);/*dmcè¿ç»­ç©ºé—²asref_prd*1024ä¸ªå‘¨æœŸåä¼šè¿›å…¥è‡ªåˆ·æ–°(ä¸è¦å½±å“æ€§èƒ½ï¼Œå‚è€ƒK3)ï¼ˆK3æ²¡æœ‰å®æµ‹ä¸‹é…ç½®ä¸º1usï¼‰*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 16,  19, 0x1);/*ddr_ckeåœ¨phyå†…éƒ¨è·¯å¾„æ¯”æ—¶é’Ÿé—¨æ§é•¿ä¸€ä¸ªcycle*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 4,  15, 0x20);/*dmcè¿ç»­ç©ºé—²pd_prdä¸ªå‘¨æœŸåè¿›å…¥power_downçŠ¶æ€(å‚è€ƒV9R1é…ç½®ä¸º8ï¼Ÿæ˜¯å¦ä¼šå¤ªé¢‘ç¹è€Œå½±å“æ€§èƒ½ï¼Ÿå‚è€ƒK3)ï¼ˆK3æ²¡æœ‰å®æµ‹ä¸‹é…ç½®ä¸º23cycleï¼‰*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 2,  2, 0x0);  /*è¿›å…¥pdåå…³é—­DDRæ—¶é’Ÿ(pd_enå’Œlp_enæ˜¯å¦éƒ½ä¼šå¯¹CKæ—¶é’Ÿé—¨æ§ï¼Ÿæ˜¯)ï¼ˆå› ä¸ºV9R1æœ‰bug,æ‰€ä»¥V8R1ä¸­ä¹Ÿé…ç½®ä¸º0ï¼‰*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8028), 0,  0, 0x1);  /*ä½¿èƒ½pdåŠŸèƒ½*/
+	/*25-2ã€ä½¿èƒ½è‡ªåŠ¨åˆ·æ–°ä¼˜åŒ–åŠŸèƒ½*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x802C), 2,  2, 0x1);  /*1ï¼šè‡ªåŠ¨åˆ·æ–°ä¼˜åŒ–  0ï¼šè‡ªåŠ¨åˆ·æ–°éä¼˜åŒ–æ¨¡å¼*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x802C), 5,  6, 0x2);  /*é…ç½®è‡ªåŠ¨åˆ·æ–°ä¼˜åŒ–çš„æ°´çº¿ä¸º4*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8020), 16, 31, 0x3);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8020), 1,  1, 0x1);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8020), 0,  0, 0x1);
-	/*25-3¡¢Ê¹ÄÜZQĞ£×¼*/
+	/*25-3ã€ä½¿èƒ½ZQæ ¡å‡†*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 23, 23, 0x1);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 22, 22, 0x1);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8050), 16, 16, 0x1);
 
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 21, 24, 0x0);/*DDRC_CFG_LP.tlp_wakeup>=t_wakeup_thrd_lv2£¬¹Ø±ÕÊ±ÖÓºÍCA*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 12, 15, 0x7);/*ÏìÓ¦Ê±¼ä£¬±ØĞëĞ¡ÓÚ DDRC_CFG_LP.tlp_resp£¬·ñÔòLPµÃ²»µ½ÏìÓ¦£¨Ö»ÊÇDFIĞ­Òé¹æ¶¨×î´ó7£©*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 8,  11, 0x6);/*lv3µÄwakeup timeĞèÒª×ã¹»´ó£¬È·±£pll power_up Ö®ºóÖØĞÂËø¶¨£¨µ±Ç°ÅäÖÃÏÂ²»»áÓÃµ½£¬¸ÄÎªÄ¬ÈÏÖµ6£©*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 21, 24, 0x0);/*DDRC_CFG_LP.tlp_wakeup>=t_wakeup_thrd_lv2ï¼Œå…³é—­æ—¶é’Ÿå’ŒCA*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 12, 15, 0x7);/*å“åº”æ—¶é—´ï¼Œå¿…é¡»å°äº DDRC_CFG_LP.tlp_respï¼Œå¦åˆ™LPå¾—ä¸åˆ°å“åº”ï¼ˆåªæ˜¯DFIåè®®è§„å®šæœ€å¤§7ï¼‰*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE1E4), 8,  11, 0x6);/*lv3çš„wakeup timeéœ€è¦è¶³å¤Ÿå¤§ï¼Œç¡®ä¿pll power_up ä¹‹åé‡æ–°é”å®šï¼ˆå½“å‰é…ç½®ä¸‹ä¸ä¼šç”¨åˆ°ï¼Œæ”¹ä¸ºé»˜è®¤å€¼6ï¼‰*/
 
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x801C), 16, 19, 0xA);/*DDRC_CFG_LP.t_wcke ÊÇÎªÁË±£Ö¤PHYÔÚ½øÈëµÍ¹¦ºÄÖ®Ç°ckeÄÜÍ¸´«µ½DRAM,´Ó·ÂÕæ²¨ĞÎÀ´¿´£¬
-																   ÔÚSDR¡¢HDR Ä£Ê½ÏÂ£¬ckeÖØdfi½Ó¿Úµ½DRAM·Ö±ğĞèÒªËÄÅÄºÍ°ËÅÄ£¬Òò´ËÅäÖÃA£¬ÓàÁ¿×ã¹»£¡*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x801C), 16, 19, 0xA);/*DDRC_CFG_LP.t_wcke æ˜¯ä¸ºäº†ä¿è¯PHYåœ¨è¿›å…¥ä½åŠŸè€—ä¹‹å‰ckeèƒ½é€ä¼ åˆ°DRAM,ä»ä»¿çœŸæ³¢å½¢æ¥çœ‹ï¼Œ
+																   åœ¨SDRã€HDR æ¨¡å¼ä¸‹ï¼Œckeé‡dfiæ¥å£åˆ°DRAMåˆ†åˆ«éœ€è¦å››æ‹å’Œå…«æ‹ï¼Œå› æ­¤é…ç½®Aï¼Œä½™é‡è¶³å¤Ÿï¼*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x801C), 12, 15, 0xF);
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x801C), 8,  11, 0x0);
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x801C), 0,  0,  0x1);/*ÔÚpd_en=1£¬²ÅÄÜÊ¹ÄÜlp_en*/
-	/*25-4¡¢ÉèÖÃdfi½Ó¿ÚupdateÊ¹ÄÜ*/
-	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 13,  13,  0x1);/*×¢Òâ£ºÄ¬ÈÏÖµÎª1£¬³õÊ¼»¯Ç°ÉèÖÃ³É0£¬³õÊ¼»¯ºóÉèÖÃÎª1*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x801C), 0,  0,  0x1);/*åœ¨pd_en=1ï¼Œæ‰èƒ½ä½¿èƒ½lp_en*/
+	/*25-4ã€è®¾ç½®dfiæ¥å£updateä½¿èƒ½*/
+	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0xE080), 13,  13,  0x1);/*æ³¨æ„ï¼šé»˜è®¤å€¼ä¸º1ï¼Œåˆå§‹åŒ–å‰è®¾ç½®æˆ0ï¼Œåˆå§‹åŒ–åè®¾ç½®ä¸º1*/
 #endif
 
-	/*26¡¢ÅäÖÃ¿ØÖÆÍË³ö×ÔË¢ĞÂ*/
+	/*26ã€é…ç½®æ§åˆ¶é€€å‡ºè‡ªåˆ·æ–°*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8000), 0,  1,  0x0);
 
-	/*27¡¢È·ÈÏÒÑ´¦ÓÚ·Ç×ÔË¢ĞÂÌ¬*/
+	/*27ã€ç¡®è®¤å·²å¤„äºéè‡ªåˆ·æ–°æ€*/
 	while(osl_reg_get_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8294), 0, 0) != 0x0){};
 
-	/*28¡¢³·ÏúDMC¶ÔAXIµÄ·´Ñ¹*/
+	/*28ã€æ’¤é”€DMCå¯¹AXIçš„åå‹*/
 	osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8000), 1,  1,  0x1);
     
-    /*29¡¢LPDDR2 ¶Ámr8×ÔÊÊÓ¦ĞŞ¸Ä row/col ¿í¶ÈÅäÖÃĞÅÏ¢ (¼æÈİÃÀ¹âÓÉÁ½¸ö 1GddrÆ´½ÓµÄ 2Gddr) */
+    /*29ã€LPDDR2 è¯»mr8è‡ªé€‚åº”ä¿®æ”¹ row/col å®½åº¦é…ç½®ä¿¡æ¯ (å…¼å®¹ç¾å…‰ç”±ä¸¤ä¸ª 1Gddræ‹¼æ¥çš„ 2Gddr) */
 #ifdef BSP_CONFIG_LPDDR2
     osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8218), 0, 31, 0x10000); 
     osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8210), 0, 31, 0x40000087); 
@@ -526,9 +526,9 @@ void mddrc_init(void)
     {
         for(i = 0; i < 2; i++)
         {
-            osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*i), 8, 9, 1); /*¸ù¾İÆ÷¼şÀàĞÍ 0£º4bank   1£º8bank*/
-            osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*i), 4, 6, 2); /*ÓÉÊµ¼Ê¶Ô½ÓµÄÆ÷¼ş¾ö¶¨*/
-            osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*i), 0, 2, 2); /*ÓÉÊµ¼Ê¶Ô½ÓµÄÆ÷¼ş¾ö¶¨*/
+            osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*i), 8, 9, 1); /*æ ¹æ®å™¨ä»¶ç±»å‹ 0ï¼š4bank   1ï¼š8bank*/
+            osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*i), 4, 6, 2); /*ç”±å®é™…å¯¹æ¥çš„å™¨ä»¶å†³å®š*/
+            osl_reg_set_bit((void *)(HI_MDDRC_REGBASE_ADDR + 0x8060 + 0x4*i), 0, 2, 2); /*ç”±å®é™…å¯¹æ¥çš„å™¨ä»¶å†³å®š*/
         }
     }
 #endif

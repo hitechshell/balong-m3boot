@@ -85,7 +85,7 @@ struct ddrc_timing_cfgs ddrc_timing_333 =
 void mddrc_init(void)
 {
     u32 reg_val = 0;
-    /* Æô¶¯ÆµÂÊÑ¡Ôñ */
+    /* å¯åŠ¨é¢‘çŽ‡é€‰æ‹© */
     struct ddrc_timing_cfgs *cfg = &ddrc_timing_333;
     /* add open clk */
     writel( 0x1C0     , 0x90000010 ); 
@@ -113,7 +113,7 @@ void mddrc_init(void)
     writel( cfg->DDRC_TIMING1, 0x90040054 );
     writel( cfg->DDRC_TIMING3, 0x9004005c );
     writel( 0x0       , 0x900400f4 );
-    /* bit[10:0] taref×Ô¶¯Ë¢ÐÂÖÜÆÚ¡£0x000£º×Ô¶¯Ë¢ÐÂ½ûÖ¹ */
+    /* bit[10:0] tarefè‡ªåŠ¨åˆ·æ–°å‘¨æœŸã€‚0x000ï¼šè‡ªåŠ¨åˆ·æ–°ç¦æ­¢ */
     writel( cfg->DDRC_TIMING2 & (~(0x7ff)), 0x90040058 );
     writel( 0x0f000501, 0x900400ac ); 
     writel( 0x0       , 0x90040004 );  
@@ -186,7 +186,7 @@ void mddrc_init(void)
         asm volatile ("b .");
     }
     /* diff init_normal ---end */
-    /* timing2 Ö®ºó£¬¶¼Ò»Ñù */
+    /* timing2 ä¹‹åŽï¼Œéƒ½ä¸€æ · */
     writel( cfg->DDRC_TIMING2, 0x90040058 );
     writel( 0x30107700, 0x90040020 );   
     writel( 0x0       , 0x900400f8 ); 

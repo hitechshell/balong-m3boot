@@ -17,8 +17,8 @@
 int g_trim_tem = 0;
 
 /*
- * efuse��дֵ(code)���¶�(temp)�Ķ�Ӧ��ϵ
- * bit��Ϊ11bits��MSBΪ����λ��1��ʾ����0��ʾ������Ϊ0.25�棨ÿbit������Ч��ֵΪ[-1023��1023]���¶ȿ���д��ΧΪ[-255.75�棬255.75��]��
+ * efuse烧写值(code)与温度(temp)的对应关系
+ * bit数为11bits，MSB为符号位（1表示负，0表示正），为0.25℃（每bit），有效数值为[-1023，1023]，温度可烧写范围为[-255.75℃，255.75℃]。
  */
 int code2temperature(int code)
 {
@@ -29,9 +29,9 @@ int code2temperature(int code)
     return (code & CODE_SIGN_MASK) ? -temp : temp;
 }
 /* ***********************************
-* chip�¶Ȼ�ȡ�ӿڣ�ע��:
-* (1)�¶Ȳɼ�ʱ������Ϊ1.5ms
-* (2)����1300(��130��)���붪��
+* chip温度获取接口，注意:
+* (1)温度采集时间至少为1.5ms
+* (2)超过1300(即130℃)，请丢弃
 *************************************/
 int chip_tem_get(void)
 {
@@ -70,23 +70,23 @@ int get_trim_temp(void)
 
 int tsensor_init(void)
 {
-    /* ͬһͨ������32�Σ���β������þ�ֵ��ͨ��ѡ��local��ת��ʱ��Ϊ0.512ms*/
+    /* 同一通道采样32次，多次采样采用均值，通道选择local，转换时间为0.512ms*/
     writel(0x60400, HI_TSENSOR_BASE_ADDR + HI_TEMP_CONFIG1_OFFSET); 
 
-    /* ����ȥʹ�ܺ�ȴ� */
+    /* 开启去使能后等待 */
     writel(0, HI_TSENSOR_BASE_ADDR + HI_TEMP_WAIT_BYPASS1_OFFSET); 
 
-    /* ȥʹ�ܺ�ȴ�ʱ��5us */
+    /* 去使能后等待时间5us */
     writel(0x1F4, HI_TSENSOR_BASE_ADDR + HI_TEMP_WAIT_TIME1_OFFSET); 
 
-    /* �����ж�temp_mskint/temp_rst */
+    /* 屏蔽中断temp_mskint/temp_rst */
     writel(0, HI_TSENSOR_BASE_ADDR + HI_TEMP_INT_MSK1_OFFSET);
     writel(0, HI_TSENSOR_BASE_ADDR + HI_TEMP_RST_MSK1_OFFSET);
 
-    /* ����У׼�㷨��ʹ��tsensor */
+    /* 开启校准算法，使能tsensor */
     writel(0x1, HI_TSENSOR_BASE_ADDR + HI_TEMP_DET_EN1_OFFSET);
 
-    /* ��ȡ�����¶�ֵ */
+    /* 获取修正温度值 */
     return get_trim_temp();
 }
 
@@ -133,9 +133,9 @@ int tsensor_init(void)
 }
 
 /* ***********************************
-* chip�¶Ȼ�ȡ�ӿڣ�ע��:
-* (1)�¶Ȳɼ�ʱ������Ϊ1.5ms
-* (2)����1300(��130��)���붪��
+* chip温度获取接口，注意:
+* (1)温度采集时间至少为1.5ms
+* (2)超过1300(即130℃)，请丢弃
 *************************************/
 /*
 int chip_tem_get(void)

@@ -53,7 +53,7 @@ enum ddr_size_type
 {
     DDR_MR8_1GB = 0x10,
     DDR_MR8_2GB = 0x14,
-    DDR_MR8_MeiGuang  = 0x50, /* 722 ²»»áÊ¹ÓÃÃÀ¹â */
+    DDR_MR8_MeiGuang  = 0x50, /* 722 ä¸ä¼šä½¿ç”¨ç¾å…‰ */
 };
 
 struct ddrc_timing_cfgs
@@ -95,7 +95,7 @@ void mddrc_init(void)
 {
     u32 reg_val = 0;
     u32 ddr_size = 0;
-    /* Æô¶¯ÆµÂÊÑ¡Ôñ */
+    /* å¯åŠ¨é¢‘ç‡é€‰æ‹© */
     struct ddrc_timing_cfgs *cfg = &ddrc_timing_333;
 
 #ifndef ATE_VECTOR
@@ -137,7 +137,7 @@ void mddrc_init(void)
     writel( cfg->DDRC_TIMING1, 0x90040054 );
     writel( cfg->DDRC_TIMING3, 0x9004005c );
     writel( 0x0       , 0x900400f4 );
-    /* bit[10:0] taref×Ô¶¯Ë¢ĞÂÖÜÆÚ¡£0x000£º×Ô¶¯Ë¢ĞÂ½ûÖ¹ */
+    /* bit[10:0] tarefè‡ªåŠ¨åˆ·æ–°å‘¨æœŸã€‚0x000ï¼šè‡ªåŠ¨åˆ·æ–°ç¦æ­¢ */
     writel( cfg->DDRC_TIMING2 & (~(0x7ff)), 0x90040058 );
     writel( 0x0f000501, 0x900400ac ); 
     writel( 0x0       , 0x90040004 );  
@@ -191,7 +191,7 @@ void mddrc_init(void)
     writel( 0x00002000, 0x90040b8c ); 
     writel( 0x00002000, 0x90040c0c ); 
     writel( 0x00020063, 0x90040804 ); 
-    /* ·ÂÕæÆ÷µ÷ÊÔ¿´²»µ½ÏÈ0ºó1£¬µ¥²½µ÷ÊÔÊ±ĞèÒªÊÖ¶¯Ìø¹ı */
+    /* ä»¿çœŸå™¨è°ƒè¯•çœ‹ä¸åˆ°å…ˆ0å1ï¼Œå•æ­¥è°ƒè¯•æ—¶éœ€è¦æ‰‹åŠ¨è·³è¿‡ */
     while((readl(0x90040818)&0x1) != 0)
     {};
     while((readl(0x90040818)&0xF) != 0xF)
@@ -314,7 +314,7 @@ void mddrc_init(void)
                 ddr_size = 1;
                 break;
             case DDR_MR8_2GB:
-            case 0x00:/*temp »ª°î2gb*/
+            case 0x00:/*temp åé‚¦2gb*/
                 writel(0x131,0x9004002c);
                 ddr_size = 2;
                 break;

@@ -369,7 +369,7 @@ remap_clr:       /* remap clear, address space 0x0~0x1FFF_FFFF map to TCM */
 	orr  r1, r1, r3
 	str  r1, [r0]
 
-	/* 安全根ca校验标识，需要在这里清零 */
+	/* 瀹夊叏鏍筩a鏍￠獙鏍囪瘑锛岄渶瑕佸湪杩欓噷娓呴浂 */
 
 	/* dead loop for debug*/
 	@b    .

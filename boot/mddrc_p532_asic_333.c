@@ -203,7 +203,7 @@ int dram_test()
 	writel(0x40272, HI_MDDRC_REGBASE_ADDR + 0x5008);
 	writel(0x50000000, HI_MDDRC_REGBASE_ADDR + 0x502c); 
 	writel(0xffffffc, HI_MDDRC_REGBASE_ADDR + 0x5030);
-	//writel(0x1fc, MDDRC_REGBASE_ADR + 0x5030); //·ÂÕæÊ¹ÓÃ
+	//writel(0x1fc, MDDRC_REGBASE_ADR + 0x5030); //ä»¿çœŸä½¿ç”¨
 	writel(0x0f0f0f0f, HI_MDDRC_REGBASE_ADDR + 0x500c);
 	writel(0xe1e1e1e1, HI_MDDRC_REGBASE_ADDR + 0x5010);
 	writel(0x2d2d2d2d, HI_MDDRC_REGBASE_ADDR + 0x5014);

@@ -182,27 +182,27 @@ void mddrc_init_winbond_166M()
     /* delay should be bigger than 1us and less than 10us, set 5us here */
 	udelay(5);
 
-    /* ZQĞ£×¼ */
+    /* ZQæ ¡å‡† */
 	writel(0xff0a02, HI_MDDRC_REGBASE_ADDR + 0x24);
 	writel(0x1, HI_MDDRC_REGBASE_ADDR + 0x28);
     /* delay should be bigger than 1us, set 5us here */
 	udelay(5);
 
-    /* ÅäÖÃÄ£Ê½¼Ä´æÆ÷1 */
+    /* é…ç½®æ¨¡å¼å¯„å­˜å™¨1 */
 	writel(0x620102, HI_MDDRC_REGBASE_ADDR + 0x24);
 	writel(0x1, HI_MDDRC_REGBASE_ADDR + 0x28);
     
     /* delay should be bigger than five DDR clk cycle, set 1us here */
     udelay(1);
 
-    /* ÅäÖÃÄ£Ê½¼Ä´æÆ÷2 */
+    /* é…ç½®æ¨¡å¼å¯„å­˜å™¨2 */
 	writel(0x40202, HI_MDDRC_REGBASE_ADDR + 0x24);
 	writel(0x1, HI_MDDRC_REGBASE_ADDR + 0x28);
     
     /* delay should be bigger than five DDR clk cycle, set 1us here */
     udelay(1);
 
-    /* ÅäÖÃÄ£Ê½¼Ä´æÆ÷3 */
+    /* é…ç½®æ¨¡å¼å¯„å­˜å™¨3 */
 	writel(0x10302, HI_MDDRC_REGBASE_ADDR + 0x24);
 	writel(0x1, HI_MDDRC_REGBASE_ADDR + 0x28);
     
@@ -259,7 +259,7 @@ int dram_test()
 	writel(0x40272, HI_MDDRC_REGBASE_ADDR + 0x5008);
 	writel(0x50000000, HI_MDDRC_REGBASE_ADDR + 0x502c); 
 	writel(0xffffffc, HI_MDDRC_REGBASE_ADDR + 0x5030);
-	//writel(0x1fc, MDDRC_REGBASE_ADR + 0x5030); //·ÂÕæÊ¹ÓÃ
+	//writel(0x1fc, MDDRC_REGBASE_ADR + 0x5030); //ä»¿çœŸä½¿ç”¨
 	writel(0x0f0f0f0f, HI_MDDRC_REGBASE_ADDR + 0x500c);
 	writel(0xe1e1e1e1, HI_MDDRC_REGBASE_ADDR + 0x5010);
 	writel(0x2d2d2d2d, HI_MDDRC_REGBASE_ADDR + 0x5014);

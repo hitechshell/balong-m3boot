@@ -94,7 +94,7 @@ unsigned int get_src_addr(void)
 //    print_info_with_u32("\r\npage_nm 0x", page_nm);    
     block_sz = page_sz * page_nm;
     
-    /* ��block 0��ʼ������ֱ���ҵ�fastboot��Ӧ���߼���ַ */
+    /* 从block 0开始逐块读，直到找到fastboot对应的逻辑地址 */
     for(src = HI_NAND_MEM_BUFFER_ADDR; src <= APPA9_FASTBOOT_BASE; src += block_sz)
     {
         temp = *((unsigned int *)src);

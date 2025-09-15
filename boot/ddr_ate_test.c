@@ -103,7 +103,7 @@ s32 ddr_packbist(void)
 	
 	osl_reg_set_bit((void *)(0x9004e000 + 0x54), 0, 1, 0);
 	
-	while(osl_reg_get_bit((void *)(0x9004e000 + 0x60), 0, 0) != 0x1){}; /*µÈ´ıbist finish*/
+	while(osl_reg_get_bit((void *)(0x9004e000 + 0x60), 0, 0) != 0x1){}; /*ç­‰å¾…bist finish*/
     
     bist_result = 0;
 	for(loop = 0; loop < 4; loop++)
@@ -219,7 +219,7 @@ s32 ddr_sample_window_test_3(enum ddr_sample_window_type type)
         ddr_sample_cfgs[type].val_original[i] = osl_reg_get_bit((void *)(reg_addr + i*0x80), bit_start, bit_end);
         cur_rdqsbdl = ddr_sample_cfgs[type].val_original[i];
 
-        /* Ê¹ÓÃ¾­ÑéÖµ²âÊÔ×óÖµ */
+        /* ä½¿ç”¨ç»éªŒå€¼æµ‹è¯•å·¦å€¼ */
         if(cur_rdqsbdl>ddr_sample_cfgs[type].left_empirical[i]){
             cur_rdqsbdl = cur_rdqsbdl - ddr_sample_cfgs[type].left_empirical[i];
         }
@@ -236,7 +236,7 @@ s32 ddr_sample_window_test_3(enum ddr_sample_window_type type)
             __asm__ __volatile__("b .");
             return ERROR;
         }
-        /* Ê¹ÓÃ¾­ÑéÖµ²âÊÔÓÒÖµ */
+        /* ä½¿ç”¨ç»éªŒå€¼æµ‹è¯•å³å€¼ */
         cur_rdqsbdl = ddr_sample_cfgs[type].val_original[i];
         osl_reg_set_bit((void *)(reg_addr + i*0x80), bit_start, bit_end,cur_rdqsbdl);
 
@@ -254,7 +254,7 @@ s32 ddr_sample_window_test_3(enum ddr_sample_window_type type)
             __asm__ __volatile__("b .");
             return ERROR;
         }
-        /* »Ö¸´Ô­Öµ */
+        /* æ¢å¤åŸå€¼ */
         cur_rdqsbdl = ddr_sample_cfgs[type].val_original[i];
         osl_reg_set_bit((void *)(reg_addr + i*0x80), bit_start, bit_end,cur_rdqsbdl);
         ddr_sample_cfg_enforce();

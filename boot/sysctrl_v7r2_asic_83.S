@@ -56,7 +56,7 @@ WAIT_ARM_SLOW:
 	CMP R1, #0x10
 	BNE WAIT_ARM_SLOW
 
-	/*ÉèÖÃNANDC Âö¿í*/
+	/*è®¾ç½®NANDC è„‰å®½*/
 	ldr r0, =0x900a4004
 	ldr r1, =0x888
 	str r1,[r0]

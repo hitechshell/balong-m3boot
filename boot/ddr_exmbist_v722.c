@@ -17,7 +17,7 @@ static int inline exmbist_wait_reg(u32 reg_addr, u32 expect_val,u32 reg_mask, u3
 {
     u32 reg_val;
     reg_val = readl(reg_addr);
-	/* ÅĞ¶Ï·½Ê½ÓĞ±ä»¯£¬Ö»ÅĞ¶ÏÒ»¸öbit */
+	/* åˆ¤æ–­æ–¹å¼æœ‰å˜åŒ–ï¼Œåªåˆ¤æ–­ä¸€ä¸ªbit */
     while( (reg_val&(0x1<<0)) != 1){
         reg_val = readl(reg_addr);
     }
@@ -46,7 +46,7 @@ void exmbist_test_prepare(void)
     exmbist_write(0x90000010,    0x01800000);
     exmbist_write(0x90000060,    0x00080000);
     exmbist_write(0x90000064,    0x00080000);
-    /* bit0: exmbist enable Ê¹ÄÜexmbist¹¦ÄÜ£¬CPU·ÃÎÊDDRµÄÍ¨Â·±»ÇĞ¶Ï£¬ÇĞ»»Îªexmbist·ÃÎÊDDR£¬´ËÊ±CPU²»ÄÜ¹¤×÷£»*/
+    /* bit0: exmbist enable ä½¿èƒ½exmbiståŠŸèƒ½ï¼ŒCPUè®¿é—®DDRçš„é€šè·¯è¢«åˆ‡æ–­ï¼Œåˆ‡æ¢ä¸ºexmbistè®¿é—®DDRï¼Œæ­¤æ—¶CPUä¸èƒ½å·¥ä½œï¼›*/
     exmbist_write_mask(0x90000810,1,1);    //FIXED SC_PERI_CTRL4 [2]=1'b1,soc no request to ddr to self-refresh;[0]=1'b1,exmbist enable
 }
 void exmbist_test_unprepare(void)
