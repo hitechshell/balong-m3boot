@@ -19,8 +19,7 @@
 #include <bsp_sram.h>
 #include <bsp_pmu.h>
 #include <m3_dump.h>
-
-extern void print_info(const char *buffer);
+#include <hi_uart.h>
 
 extern int chip_tem_get(void);
 extern int bsp_pmu_volt_set(int volt_id,int voltage_mv);
